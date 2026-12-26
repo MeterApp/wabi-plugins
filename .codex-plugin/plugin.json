@@ -1,6 +1,6 @@
 {
   "name": "wabi",
-  "version": "0.5.6",
+  "version": "0.7.0",
   "description": "The operating platform for WhatsApp Business, by Meter: connect your own WhatsApp Business Account (or start on a simulated sandbox number), send and receive messages, manage templates, contacts and AI support agents, and read usage and costs, from the conversation, the CLI or CI.",
   "author": {
     "name": "Meter",
@@ -22,7 +22,7 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Wabi",
+    "displayName": "AgentTexts",
     "shortDescription": "Run WhatsApp Business from your agent",
     "longDescription": "Connect your WhatsApp Business Account or start on a simulated sandbox number, then send messages, read the inbox, manage templates and AI support agents, and check usage and Meta costs, from chat, the CLI or CI.",
     "developerName": "Meter",
@@ -33,9 +33,9 @@
     ],
     "websiteURL": "https://getwabi.dev",
     "defaultPrompt": [
-      "Show me my Wabi sandbox number and simulate a customer message.",
-      "What should I set up next in Wabi?",
-      "What does the Wabi Growth plan include?"
+      "Show me my AgentTexts sandbox number and simulate a customer message.",
+      "What should I set up next in AgentTexts?",
+      "What does the AgentTexts Growth plan include?"
     ],
     "brandColor": "#4F46E5",
     "composerIcon": "./.claude-plugin/icon.png",

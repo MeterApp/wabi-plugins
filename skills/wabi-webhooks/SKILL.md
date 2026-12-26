@@ -1,12 +1,12 @@
 ---
 name: wabi-webhooks
-description: Receive Wabi's signed events in your own backend — add a webhook endpoint for message, conversation, template, Flow and AI agent events, verify Standard Webhooks signatures (the @meterapp/wabi-sdk helper or a few lines of code), test, read the delivery log, replay failures and rotate secrets. Use for "send WhatsApp events to our server", "our webhook isn't receiving", "verify Wabi webhook signatures"; Meta's own webhooks are managed by Wabi and need nothing from you.
+description: Receive AgentTexts's signed events in your own backend — add a webhook endpoint for message, conversation, template, Flow, AI agent and WhatsApp call events, verify Standard Webhooks signatures (the @meterapp/wabi-sdk helper or a few lines of code), test, read the delivery log, replay failures and rotate secrets. Use for "send WhatsApp events to our server", "our webhook isn't receiving", "verify AgentTexts webhook signatures", "answer WhatsApp calls with our voice server"; Meta's own webhooks are managed by AgentTexts and need nothing from you.
 ---
 
 # Customer webhooks
 
-Meta's webhooks for the WhatsApp account are Wabi's job (verified, stored,
-deduplicated, normalized). Customer webhooks are Wabi's events to your HTTPS
+Meta's webhooks for the WhatsApp account are AgentTexts's job (verified, stored,
+deduplicated, normalized). Customer webhooks are AgentTexts's events to your HTTPS
 endpoint, signed with the endpoint's secret.
 
 ## Workflow
@@ -47,6 +47,32 @@ endpoint, signed with the endpoint's secret.
 5. **Rotate:** `rotate_webhook_secret` returns a new secret once, under the same
    rule as step 2; during `grace_hours` deliveries carry both signatures, so the
    person switches the receiver then.
+
+## WhatsApp calls
+
+A customer can call a connected number on WhatsApp. AgentTexts does everything with
+Meta; your server does the audio (WebRTC) and answers through ops.
+
+1. **Subscribe** an endpoint to `call.incoming`, `call.accepted` and
+   `call.ended`, on its own URL so nothing slow sits in front of it.
+2. **Enable calling** on the number: `get_calling_settings` shows the status
+   and whether the number qualifies (Meta needs a messaging limit of at least
+   2,000; the sandbox is exempt), `update_calling_settings` with
+   `status: "ENABLED"` turns it on (admins only). Ask the person before
+   enabling it on a live number: customers see a call button from then on.
+3. **Answer:** `call.incoming` carries `data.call.id`, `data.call.sdp_offer`
+   (Meta's SDP offer) and `data.call.accept_by`. Answer the webhook with a 2xx
+   at once, build the SDP answer, then `accept_call` with `call_id` and `sdp`
+   before `accept_by` (about a minute, sooner is better). Optional
+   `pre_accept_call` with the same `sdp` first sets media up early.
+   `reject_call` declines; `terminate_call` hangs up and is always safe to
+   repeat. `call.ended` reports completed, missed, rejected or failed with
+   `duration_seconds`.
+4. **Try it without Meta:** enable calling on the sandbox number, then
+   `simulate_inbound_call`; `list_calls` and `get_call` show what happened.
+
+`call.incoming` arrives within about two seconds, is retried within seconds,
+and is never sent after `accept_by`. Calls do not count as messages.
 
 ## Rules
 

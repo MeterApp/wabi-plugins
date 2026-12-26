@@ -6,12 +6,12 @@
     "email": "jonathan@getwabi.dev",
     "url": "https://meterapp.co"
   },
-  "description": "Wabi by Meter: the operating platform for WhatsApp Business, for agents, apps and CI.",
+  "description": "AgentTexts by Meter: the operating platform for WhatsApp Business, for agents, apps and CI.",
   "plugins": [
     {
       "name": "wabi",
       "source": "./",
-      "description": "Three skills plus the hosted Wabi MCP servers: orient in an organization, try the sandbox number, connect the CLI, MCP or an API key, and read pricing and usage.",
+      "description": "Three skills plus the hosted AgentTexts MCP servers: orient in an organization, try the sandbox number, connect the CLI, MCP or an API key, and read pricing and usage.",
       "category": "productivity"
     }
   ]

@@ -1,6 +1,6 @@
-# Wabi plugin
+# AgentTexts plugin
 
-Skills and the hosted MCP servers for [Wabi](https://getwabi.dev?ref=plugin),
+Skills and the hosted MCP servers for [AgentTexts](https://getwabi.dev?ref=plugin),
 the operating platform for WhatsApp Business by Meter, for Claude Code, Codex
 and Cursor.
 
@@ -18,6 +18,6 @@ and Cursor.
 Install in Claude Code with `/plugin marketplace add MeterApp/wabi-plugins`,
 then `/plugin install wabi@wabi`.
 
-Building on Wabi from code instead? The TypeScript SDK is
+Building on AgentTexts from code instead? The TypeScript SDK is
 [`@meterapp/wabi-sdk`](https://getwabi.dev/docs/sdk?ref=plugin) and the CLI is
 `npx @meterapp/wabi`.

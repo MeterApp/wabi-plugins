@@ -1,6 +1,6 @@
 ---
 name: wabi-messaging
-description: Send WhatsApp messages through Wabi (and iMessage, SMS or email with automatic fallback) — text, templates, media, interactive buttons and lists, Flows and bulk sends — with Meta's 24-hour window, consent, plan and duplicate safeguards, then follow delivery and read receipts, retry failures and estimate Meta's cost first. Use for "send a WhatsApp to this customer", "send our template to these numbers", "did my message get delivered", "why did this send fail"; do not use for creating templates (wabi-templates), working inbox conversations (wabi-inbox) or connecting a number (wabi-connect).
+description: Send WhatsApp messages through AgentTexts (and iMessage, SMS or email with automatic fallback) — text, templates, media, interactive buttons and lists, Flows and bulk sends — with Meta's 24-hour window, consent, plan and duplicate safeguards, then follow delivery and read receipts, retry failures and estimate Meta's cost first. Use for "send a WhatsApp to this customer", "send our template to these numbers", "did my message get delivered", "why did this send fail"; do not use for creating templates (wabi-templates), working inbox conversations (wabi-inbox) or connecting a number (wabi-connect).
 ---
 
 # Send messages
@@ -21,7 +21,7 @@ names the `safeguard` and who controls it (`controlled_by`).
 3. **Send one:** `send_message`, e.g.
    `{ "phone_number_id": "…", "to": "15550100001", "type": "text", "text": { "body": "Your table is ready" } }`
    or `{ …, "type": "template", "template": { "name": "hello_world", "language": "en_US" } }`.
-   Always pass an `idempotency_key` you can reuse when retrying, so a retry
+   Always include an `idempotency_key` you can reuse when retrying, so a retry
    never sends twice.
 4. **Follow it.** The answer says `submitted` once Meta accepted it; sent →
    delivered → read arrive by webhook. `get_message` shows the timeline,
@@ -52,19 +52,19 @@ unreachable on lately, tries the one they last wrote on first, checks
 whether the number is on iMessage, and falls back at once on a definitive
 failure (including an email bounce) or after `fallback_after_seconds` without
 a delivered receipt (0 for a channel: only on definitive failures, so never
-twice). Pass `whatsapp_template` or WhatsApp is skipped outside the 24-hour
-window; pass `subject` for a new email thread. `get_message_route` shows each
+twice). Include `whatsapp_template` or WhatsApp is skipped outside the 24-hour
+window; include `subject` for a new email thread. `get_message_route` shows each
 step's outcome; `get_contact_channels` (and `get_contact`) shows which
 channels reach a contact and the one they last wrote on, so you can pick
 `channels` yourself.
 
 ## Cost
 
-Meta charges per delivered message by market, category and volume tier
-(service replies, and utility templates inside an open window, are free).
+Meta charges per delivered message by market, category and volume tier.
+From October 1, 2026, the first 1,000 delivered service replies per business number each month are free. Further service replies and in-window utility templates can be charged.
 `get_meta_rates` with a recipient's number gives the rate before you send;
 `get_costs` shows what was spent. Meta bills its fees to the customer's WABA
-at cost; Wabi never marks them up.
+at cost; AgentTexts never marks them up.
 
 ## Rules
 

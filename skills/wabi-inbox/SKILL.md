@@ -1,6 +1,6 @@
 ---
 name: wabi-inbox
-description: Work and build a WhatsApp team inbox in Wabi — find conversations that need a reply or whose 24-hour window is closing, read the timeline, reply (free-form or template), assign, escalate, resolve, take over from an AI agent, keep saved replies and SLA settings, and manage contacts, consent, segments and campaigns. Use for "who's waiting for a reply", "answer this customer", "set up our support inbox", "send our promo to opted-in customers"; do not use for sending one-off API messages (wabi-messaging) or AI agent setup (wabi-agents).
+description: Work and build a WhatsApp team inbox in AgentTexts — find conversations that need a reply or whose 24-hour window is closing, read the timeline, reply (free-form or template), assign, escalate, resolve, take over from an AI agent, keep saved replies and SLA settings, and manage contacts, consent, segments and campaigns. Use for "who's waiting for a reply", "answer this customer", "set up our support inbox", "send our promo to opted-in customers"; do not use for sending one-off API messages (wabi-messaging) or AI agent setup (wabi-agents).
 ---
 
 # The inbox
@@ -19,7 +19,7 @@ contact has a 24-hour service window after their last message.
 3. **Reply:** `reply_to_conversation` with `text` while the window is open,
    a `saved_reply` shortcut with `variables`, or a `template` once it has
    closed. On an iMessage, SMS or email conversation (`conversation.channel`)
-   the text goes over that channel, with no window or template. Pass an
+   the text goes over that channel, with no window or template. Include an
    `idempotency_key`. A person replying takes the conversation over from its
    AI agent.
 4. **Route:** `claim_conversation` (to yourself), `assign_conversation`

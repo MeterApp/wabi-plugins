@@ -1,19 +1,43 @@
 ---
 name: wabi-connect
-description: Connect a business's own WhatsApp Business Account and phone number to Wabi on Meta's Cloud API — a connect link the person opens in their browser, registering the number there, a first test message, health checks and repairs. Use for "connect our WhatsApp number", "why can't we send from our number", "is our WhatsApp account healthy"; do not use for trying things on the sandbox (wabi) or for connecting the CLI or MCP itself (wabi-setup).
+description: Connect a business's own WhatsApp Business Account and phone number to AgentTexts on Meta's Cloud API — a connect link the person opens in their browser, registering the number there, a first test message, health checks and repairs. Use for "connect our WhatsApp number", "why can't we send from our number", "is our WhatsApp account healthy"; do not use for trying things on the sandbox (wabi) or for connecting the CLI or MCP itself (wabi-setup).
 ---
 
 # Connect a WhatsApp number
 
 The customer's WhatsApp Business Account (WABA), numbers and Meta billing stay
-theirs; Wabi subscribes to the account's webhooks, so there is no server to
+theirs; AgentTexts subscribes to the account's webhooks, so there is no server to
 run. Everything below can be rehearsed on the sandbox number first.
+
+## Create an inbox in one call
+
+`create_inbox` with no input returns a simulated number at once. For a real
+one, set `live: true` and a `client_id`: it takes a number from the business's
+connected Twilio account (`connect_channel`), adds it to their WhatsApp
+account, reads Meta's code, verifies and registers it. Call it first without
+`confirm` to get Twilio's price. Set `confirm: true` only after the human
+approved buying the number, or set `phone_number` to one they already have.
+On status `verifying`, call again with the same `client_id`.
+
+## Add another number to a connected account
+
+Use `add_phone_number` with the chosen live account, calling code, national
+number and business display name. This submits the name to Meta for review
+and resumes an exact match. It never purchases a line or migrates an existing
+one. Obtain approval for a single SMS or voice delivery before using
+`request_phone_verification`. The owner completes `verify_phone_number` and
+`register_phone_number` privately via CLI or API. An admin who wants AgentTexts to manage
+the PIN of a newly verified sender can choose `managed_pin: true` instead of
+providing a PIN at first registration. Never collect codes or PINs
+in chat. Use `get_business_profile` and `update_business_profile` on that
+sender for the description and logo. Confirm the reviewed name, deployment
+and calling settings before handing out the number.
 
 ## Workflow
 
 1. **Where are we?** `get_whatsapp_onboarding` returns the current step
    (connect → register a number → send a test → done), the accounts and numbers
-   involved, and a hint naming the op for the next step. Pass `new_connection: true`
+   involved, and a hint naming the op for the next step. Set `new_connection: true`
    to add another account, or `account_id` to resume a specific account. The
    dashboard Connect button starts a new connection; Finish setup resumes
    the selected account.
@@ -38,8 +62,13 @@ run. Everything below can be rehearsed on the sandbox number first.
    `get_message` for the delivery timeline.
 5. **Health.** `check_account_health` checks token and permissions, webhook
    subscription, app callback URL and `messages` subscription, recent live
-   inbound delivery, Meta review and business verification, and each number's
-   registration, quality rating and messaging limit. Every check says who
+   inbound delivery, Meta review and business verification, Meta's sending
+   status (`can_send` and a `meta_health_issue` for whatever limits or blocks
+   sending, with Meta's error and possible solution: WhatsApp Manager's
+   "Action required", including policy restrictions such as regional
+   messaging policies), any restriction Meta reported, and each number's
+   registration, quality rating and messaging limit. Meta's Support Inbox has
+   no API; Meta-controlled fixes say where to look. Every check says who
    controls it (`meta`, `setup`, `platform`) and the fix; `repair: true`
    re-subscribes missing webhooks (admin). `sync_whatsapp_account` re-reads
    the account after changes in Meta Business Suite. A WABA subscription alone

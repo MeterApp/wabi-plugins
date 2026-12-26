@@ -1,12 +1,12 @@
 interface:
-  display_name: "Wabi webhooks"
+  display_name: "AgentTexts webhooks"
   short_description: "Receive signed events in your app"
-  default_prompt: "Use $wabi-webhooks to send Wabi message events to our backend and verify their signatures."
+  default_prompt: "Use $wabi-webhooks to send AgentTexts message events to our backend and verify their signatures."
 dependencies:
   tools:
     - type: "mcp"
       value: "wabi"
-      description: "Wabi hosted MCP server"
+      description: "AgentTexts hosted MCP server"
       transport: "streamable_http"
       url: "https://getwabi.dev/api/mcp"
 policy:

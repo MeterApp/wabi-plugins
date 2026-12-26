@@ -1,13 +1,13 @@
 ---
 name: wabi-billing
-description: Answer what Wabi costs and what an organization uses and spends — plans and prices with no sign-in, usage against the plan's messages and AI replies with a month-end forecast, the overage budget cap, Meta's per-message fees (estimates, reconciled actuals, rates by country, spend budgets and alerts), and a Stripe Checkout link for a human to upgrade. Use for "how much is Wabi", "are we near our limit", "what did WhatsApp cost us this month", "what does a marketing message to Brazil cost", "upgrade us to Growth"; do not use for support metrics (wabi-audit).
+description: Answer what AgentTexts costs and what an organization uses and spends — plans and prices with no sign-in, usage against the plan's messages and AI replies with a month-end forecast, the overage budget cap, Meta's per-message fees (estimates, reconciled actuals, rates by country, spend budgets and alerts), and a Stripe Checkout link for a human to upgrade. Use for "how much is AgentTexts", "are we near our limit", "what did WhatsApp cost us this month", "what does a marketing message to Brazil cost", "upgrade us to Growth"; do not use for support metrics (wabi-audit).
 ---
 
-# Wabi plans, usage, costs and upgrades
+# AgentTexts plans, usage, costs and upgrades
 
-Two different bills: **Wabi's plan** (messages and AI replies, overage up to a
-budget cap, billed by Wabi through Stripe) and **Meta's per-message fees**
-(billed by Meta to the customer's WhatsApp Business Account, shown by Wabi at
+Two different bills: **AgentTexts's plan** (messages and AI replies, overage up to a
+budget cap, billed by AgentTexts through Stripe) and **Meta's per-message fees**
+(billed by Meta to the customer's WhatsApp Business Account, shown by AgentTexts at
 cost, never marked up).
 
 ## Plan and usage
@@ -35,11 +35,11 @@ cost, never marked up).
   delivered message; this month's spend and forecast; spend budgets.
 - `get_meta_rates` with a recipient's number (`wa_id`) or `country` gives
   Meta's per-message rates by category and volume tier before sending.
-  Service replies, and utility templates inside an open 24-hour window, are free.
+  From October 1, 2026, the first 1,000 delivered service replies per business number each month are free. Further service replies and in-window utility templates can be charged.
 - Spend budgets: `list_spend_budgets`; `set_spend_budget` (admin, only when the
   human asks) sets a monthly limit for the organization, an account or a
   campaign, with alert emails at thresholds and an optional hard stop for
   marketing and bulk sends; `delete_spend_budget` removes one.
 
 Always label Meta numbers as estimates or Meta actuals, and never present
-Meta's fees as Wabi charges.
+Meta's fees as AgentTexts charges.

@@ -1,13 +1,13 @@
 ---
 name: wabi-setup
-description: Connect a machine, an agent or CI to Wabi — sign the CLI in through the browser, add the hosted MCP server to Claude Code, Codex or Cursor, or create a scoped API key for a backend or a GitHub Actions secret. Use for "connect Wabi", "set up the Wabi MCP server", "give our backend a Wabi key", "Wabi CLI login"; do not use for working inside an organization once connected (wabi) or for plans and billing (wabi-billing).
+description: Connect a machine, an agent or CI to AgentTexts — sign the CLI in through the browser, add the hosted MCP server to Claude Code, Codex or Cursor, or create a scoped API key for a backend or a GitHub Actions secret. Use for "connect AgentTexts", "set up the AgentTexts MCP server", "give our backend an AgentTexts key", "AgentTexts CLI login"; do not use for working inside an organization once connected (wabi) or for plans and billing (wabi-billing).
 ---
 
-# Connect to Wabi
+# Connect to AgentTexts
 
 ## The plugin
 
-Install the plugin, then use any tool: your agent opens a Wabi sign-in in the
+Install the plugin, then use any tool: your agent opens an AgentTexts sign-in in the
 browser and keeps the connection. In Claude Code, `/mcp` shows the connection
 and signs in again if needed. Codex and Cursor sign in the same way from their
 connector settings. For scripts, CI and the SDK, create an API key in the
@@ -23,7 +23,7 @@ opens the browser, the person approves the code, and the CLI keeps a key for
 the organization they choose. On a machine without a browser:
 `npx @meterapp/wabi login --no-browser` prints the code and the link. For CI,
 create a key in the dashboard and keep it as a GitHub Actions secret; the
-[Wabi docs](https://getwabi.dev/docs/cli?ref=plugin#ci) show the workflow.
+[AgentTexts docs](https://getwabi.dev/docs/cli?ref=plugin#ci) show the workflow.
 
 ## The MCP server
 

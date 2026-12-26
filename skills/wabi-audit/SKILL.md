@@ -1,6 +1,6 @@
 ---
 name: wabi-audit
-description: Audit a business's WhatsApp conversations, AI agent quality and costs in Wabi — conversation intelligence (recurring unresolved issues and why, documentation gaps, failing tools, recommended fixes), support metrics with definitions (first response, resolution, AI containment, escalation, reopen, CSAT), and Meta cost estimates against actuals with optimization hints. Use for "what are customers complaining about", "how is our AI agent doing", "weekly support review", "why is our WhatsApp bill high"; do not use for answering individual conversations (wabi-inbox).
+description: Audit a business's WhatsApp conversations, AI agent quality and costs in AgentTexts — conversation intelligence (recurring unresolved issues and why, documentation gaps, failing tools, recommended fixes), support metrics with definitions (first response, resolution, AI containment, escalation, reopen, CSAT), and Meta cost estimates against actuals with optimization hints. Use for "what are customers complaining about", "how is our AI agent doing", "weekly support review", "why is our WhatsApp bill high"; do not use for answering individual conversations (wabi-inbox).
 ---
 
 # Audit conversations, agents and costs

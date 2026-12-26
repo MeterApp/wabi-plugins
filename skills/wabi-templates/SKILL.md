@@ -1,12 +1,12 @@
 ---
 name: wabi-templates
-description: Create WhatsApp message templates in Wabi, translate them into other languages with AI, validate them against Meta's rules, submit them for approval and track status, quality and analytics per language — including the starter library and templates kept as YAML in a repository. Use for "make an order confirmation template", "translate our templates to Spanish", "why was our template rejected", "which templates perform"; do not use for sending messages (wabi-messaging).
+description: Create WhatsApp message templates in AgentTexts, translate them into other languages with AI, validate them against Meta's rules, submit them for approval and track status, quality and analytics per language — including the starter library and templates kept as YAML in a repository. Use for "make an order confirmation template", "translate our templates to Spanish", "why was our template rejected", "which templates perform"; do not use for sending messages (wabi-messaging).
 ---
 
 # Templates
 
 A template is one name and category (marketing, utility, authentication) with
-a localization per language; Meta approves each language separately. Wabi
+a localization per language; Meta approves each language separately. AgentTexts
 validates before Meta sees it, drafts translations with AI (protected
 variables, a brand glossary) and keeps every version's history.
 

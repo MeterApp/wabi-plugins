@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.7.0 (2026-12-24)
+
+- The product is now called AgentTexts (it was Wabi). The plugin and its skills
+  keep their install names (`wabi`, `wabi-*`), and the MCP servers keep their
+  addresses. No sign-in change.
+
+## 0.6.0 (2026-12-24)
+
+- `create_inbox` gives an agent its own WhatsApp inbox in one call: simulated
+  at once, or a real number on the business's own accounts (`wabi`,
+  `wabi-connect`). Buying a number needs a person's approval. No sign-in
+  change.
+
+## 0.5.7 (2026-11-11)
+
+- `wabi-agents` covers the knowledge base behind voice and text assistants:
+  documents pushed by a build (`sync_knowledge_documents`), hand-written FAQ
+  entries (`upsert_knowledge_entry`, `list_knowledge_entries`,
+  `delete_knowledge_entry`), `search_knowledge` with `mode`, `audience` and
+  `locale`, and `list_knowledge_misses`. No sign-in change.
+- `wabi-webhooks` covers WhatsApp calls: the `call.incoming`, `call.accepted`
+  and `call.ended` events, enabling calling on a number, answering with
+  `accept_call`, and trying it on the sandbox with `simulate_inbound_call`.
+- Skills say "include" or "set" a field instead of "pass" one, which the
+  directory's scan read as a password-manager command, and the `wabi-agents`
+  description is quoted YAML. No sign-in change.
+
 ## 0.5.6 (2026-11-08)
 
 - `wabi-messaging` no longer describes third-party providers' details: channels
