@@ -46,11 +46,9 @@ and calling settings before handing out the number.
    (24 hours, only for the person you act for) to a page that walks them
    through Facebook sign-in (Meta's Embedded Signup) and the number's PIN, then
    tells them to come back to you. Give them the link; do not try to drive
-   Facebook login. The same page has a manual option for a business with its
-   own Meta system user: they enter the account id and access token on the page.
-   `get_connect_config` lists those steps and the permissions needed
-   (`whatsapp_business_management`, `whatsapp_business_messaging`), so you can
-   explain them. From the dashboard, the same wizard is at
+   Facebook login. The page also takes a system user token, but only one issued to
+   our own Meta app: Meta refuses a token from the business's own app
+   (`token_from_another_app`), so do not send people to make one. From the dashboard, the same wizard is at
    https://getwabi.dev/dashboard/settings/accounts/connect?ref=plugin. Poll
    `get_whatsapp_onboarding` until the number is registered.
 3. **Register the number.** Numbers come back `pending` until the person
