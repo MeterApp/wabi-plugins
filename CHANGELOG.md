@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 (2026-12-27)
+
+- Restored the Claude plugin’s display name to Wabi to match its live directory
+  listing. The install name (`wabi`), skills, MCP servers and sign-in are unchanged.
+
 ## 0.7.0 (2026-12-24)
 
 - The product is now called AgentTexts (it was Wabi). The plugin and its skills
