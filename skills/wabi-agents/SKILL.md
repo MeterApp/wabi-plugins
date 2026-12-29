@@ -79,3 +79,8 @@ contract is in the docs ("External agents").
 - AI replies on AgentTexts's model key count against the plan (`get_usage`);
   turns on the customer's own key (Growth and up) and external handlers do
   not.
+
+For iMessage groups, use a bridge that verifies the roster and a signed external
+handler with `group_messages: true`. Check that it handles `group.sender_id`
+and deliberate silence (`reply: ""`, `silent: true`). A reply to the group's
+conversation is visible to the entire group. Keep account details private.
