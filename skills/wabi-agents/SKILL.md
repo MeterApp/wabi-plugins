@@ -11,6 +11,14 @@ unsure or a rule says so. Configurations are versioned: a draft is edited,
 promoted to **test** (the sandbox number and test chats), then to
 **production** (live numbers). Running sessions keep their version.
 
+## Try a 24-hour demo
+
+When the catalog offers `draft_demo`, pass a website or description as `seed`.
+Have the owner correct the returned `review` and try `preview_demo` with that
+review and a customer question. Only after approval, call `start_demo` with
+the seed and edited review. Anyone can message the assigned WhatsApp number.
+Check `get_demo` for availability and the chat link.
+
 ## Build and ship
 
 1. **Config:** `get_agent_config_schema` for the configuration's schema,
