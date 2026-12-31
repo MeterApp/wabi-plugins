@@ -11,7 +11,7 @@
     {
       "name": "wabi",
       "source": "./",
-      "description": "Three skills plus the hosted AgentTexts MCP servers: orient in an organization, try the sandbox number, connect the CLI, MCP or an API key, and read pricing and usage.",
+      "description": "Ten skills plus the hosted AgentTexts MCP server: connect a number, send messages, work the inbox, manage templates and AI agents, and read usage and costs.",
       "category": "productivity"
     }
   ]

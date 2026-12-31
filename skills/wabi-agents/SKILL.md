@@ -13,7 +13,7 @@ promoted to **test** (the sandbox number and test chats), then to
 
 ## Try a 24-hour demo
 
-When the catalog offers `draft_demo`, pass a website or description as `seed`.
+When the catalog offers `draft_demo`, set `seed` to a website or description the owner gave you.
 Have the owner correct the returned `review` and try `preview_demo` with that
 review and a customer question. Only after approval, call `start_demo` with
 the seed and edited review. Anyone can message the assigned WhatsApp number.

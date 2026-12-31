@@ -1,6 +1,6 @@
 ---
 name: wabi-billing
-description: Answer what AgentTexts costs and what an organization uses and spends — plans and prices with no sign-in, usage against the plan's messages and AI replies with a month-end forecast, the overage budget cap, Meta's per-message fees (estimates, reconciled actuals, rates by country, spend budgets and alerts), and a Stripe Checkout link for a human to upgrade. Use for "how much is AgentTexts", "are we near our limit", "what did WhatsApp cost us this month", "what does a marketing message to Brazil cost", "upgrade us to Growth"; do not use for support metrics (wabi-audit).
+description: Answer what AgentTexts costs and what an organization uses and spends — plans and prices, usage against the plan's messages and AI replies with a month-end forecast, the overage budget cap, Meta's per-message fees (estimates, reconciled actuals, rates by country, spend budgets and alerts), and a Stripe Checkout link for a human to upgrade. Use for "how much is AgentTexts", "are we near our limit", "what did WhatsApp cost us this month", "what does a marketing message to Brazil cost", "upgrade us to Growth"; do not use for support metrics (wabi-audit).
 ---
 
 # AgentTexts plans, usage, costs and upgrades
@@ -12,7 +12,7 @@ cost, never marked up).
 
 ## Plan and usage
 
-1. **Prices** (no sign-in): `get_pricing` returns every plan with its
+1. **Prices:** `get_pricing` returns every plan with its
    monthly and yearly price, included messages and AI replies, limits, overage
    rates and the default budget cap.
 2. **Usage:** `get_usage` returns messages and AI replies against the

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2 (2026-12-31)
+
+- The plugin uses one connection, the signed-in AgentTexts server. The separate
+  prices-only server is gone from it; `get_pricing` works once you are signed in.
+- Skills use the connected tools only. They no longer tell an agent to run a
+  package, add a server by command or create an API key; `wabi-setup` covers
+  sign-in, and scripts and CI are in the docs.
+- The README says what the plugin sends and where.
+- `wabi-agents` covers the 24-hour demo and iMessage groups.
+
 ## 0.7.1 (2026-12-27)
 
 - Restored the Claude plugin’s display name to Wabi to match its live directory
@@ -50,8 +60,7 @@
   no integration header, and the skills send people to the dashboard for any
   secret instead of carrying it through the conversation.
 - The optional key setting from 0.5.3 is gone: the host signs you in with your
-  browser. On a machine without a browser, sign the CLI in with
-  `npx @meterapp/wabi login --no-browser` (see `wabi-setup`).
+  browser.
 
 ## 0.5.3 (2026-11-05)
 

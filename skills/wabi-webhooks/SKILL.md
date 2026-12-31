@@ -1,6 +1,6 @@
 ---
 name: wabi-webhooks
-description: Receive AgentTexts's signed events in your own backend — add a webhook endpoint for message, conversation, template, Flow, AI agent and WhatsApp call events, verify Standard Webhooks signatures (the @meterapp/wabi-sdk helper or a few lines of code), test, read the delivery log, replay failures and rotate secrets. Use for "send WhatsApp events to our server", "our webhook isn't receiving", "verify AgentTexts webhook signatures", "answer WhatsApp calls with our voice server"; Meta's own webhooks are managed by AgentTexts and need nothing from you.
+description: Receive AgentTexts's signed events in your own backend — add a webhook endpoint for message, conversation, template, Flow, AI agent and WhatsApp call events, verify Standard Webhooks signatures (a few lines of code or any Standard Webhooks library), test, read the delivery log, replay failures and rotate secrets. Use for "send WhatsApp events to our server", "our webhook isn't receiving", "verify AgentTexts webhook signatures", "answer WhatsApp calls with our voice server"; Meta's own webhooks are managed by AgentTexts and need nothing from you.
 ---
 
 # Customer webhooks
@@ -22,23 +22,13 @@ endpoint, signed with the endpoint's secret.
    file or code. If they cannot see the tool's result, have them add the
    endpoint at https://getwabi.dev/dashboard/integrations?ref=plugin instead,
    which shows it to them once.
-3. **Verify every delivery** over the raw body, before parsing:
-
-   ```ts
-   import { verifyWebhook } from "@meterapp/wabi-sdk/webhooks";
-
-   // signingSecret: the endpoint's whsec_… secret, kept on your server
-   export async function POST(request: Request) {
-     const event = await verifyWebhook(await request.text(), request.headers, signingSecret);
-     // dedupe on event.id (webhook-id); answer 2xx fast, work afterwards
-     return new Response(null, { status: 204 });
-   }
-   ```
-
-   Without the SDK: HMAC-SHA256 of `${webhook-id}.${webhook-timestamp}.${body}`
-   with the base64 secret after `whsec_`, compared to each `v1,<base64>` in
+3. **Verify every delivery** over the raw body, before parsing: HMAC-SHA256 of
+   `${webhook-id}.${webhook-timestamp}.${body}` with the base64 secret after
+   `whsec_`, compared in constant time to each `v1,<base64>` in
    `webhook-signature`; reject timestamps older than 5 minutes. Any Standard
-   Webhooks library works as is.
+   Webhooks library works as is. Deduplicate on `webhook-id`, answer 2xx fast
+   and do the work afterwards. The receiver reads the secret from its own
+   server's secrets.
 4. **Test and debug:** `test_webhook_endpoint` sends a signed `webhook.test`
    now; `list_webhook_deliveries` and `get_webhook_delivery` show every attempt
    (status, latency, error, the exact signed body); `replay_webhook_delivery`

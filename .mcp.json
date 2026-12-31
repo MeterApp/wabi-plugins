@@ -3,10 +3,6 @@
     "wabi": {
       "type": "http",
       "url": "https://getwabi.dev/api/mcp"
-    },
-    "wabi-catalog": {
-      "type": "http",
-      "url": "https://getwabi.dev/api/mcp/catalog"
     }
   }
 }

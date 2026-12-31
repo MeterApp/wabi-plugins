@@ -1,6 +1,6 @@
 ---
 name: wabi
-description: Run a WhatsApp Business Account through AgentTexts from the conversation — orient in the organization, see today's operations snapshot, try the simulated sandbox number (delivered and read receipts, a customer who replies, templates approved in a minute), see what to set up next, read the event log and the audit trail. Use for "set up WhatsApp for us", "try a WhatsApp message", "how are we doing today", "what's next in AgentTexts", "did the webhook fire"; do not use for connecting the CLI, MCP or an API key (wabi-setup), connecting a number (wabi-connect), sending (wabi-messaging) or plans, usage and costs (wabi-billing).
+description: Run a WhatsApp Business Account through AgentTexts from the conversation — orient in the organization, see today's operations snapshot, try the simulated sandbox number (delivered and read receipts, a customer who replies, templates approved in a minute), see what to set up next, read the event log and the audit trail. Use for "set up WhatsApp for us", "try a WhatsApp message", "how are we doing today", "what's next in AgentTexts", "did the webhook fire"; do not use for sign-in problems (wabi-setup), connecting a number (wabi-connect), sending (wabi-messaging) or plans, usage and costs (wabi-billing).
 ---
 
 # AgentTexts: the operating platform for WhatsApp Business
@@ -8,9 +8,8 @@ description: Run a WhatsApp Business Account through AgentTexts from the convers
 AgentTexts runs a business's WhatsApp on Meta's Cloud API: managed webhooks, a live
 team inbox, contacts, localized templates, AI support agents with traces, and
 usage and cost analytics. Every action in its dashboard is an **op** with the
-same name everywhere: an MCP tool on the `wabi` server, `POST /api/v1/<op>`
-over REST, and `npx @meterapp/wabi <op> --json '{…}'` in a terminal. This skill
-uses the MCP tool names; the CLI and REST take the same JSON input.
+same name everywhere. This skill uses the tools of the connected `wabi` MCP
+server.
 
 ## The model in one paragraph
 

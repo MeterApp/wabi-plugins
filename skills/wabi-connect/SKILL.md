@@ -1,6 +1,6 @@
 ---
 name: wabi-connect
-description: Connect a business's own WhatsApp Business Account and phone number to AgentTexts on Meta's Cloud API — a connect link the person opens in their browser, registering the number there, a first test message, health checks and repairs. Use for "connect our WhatsApp number", "why can't we send from our number", "is our WhatsApp account healthy"; do not use for trying things on the sandbox (wabi) or for connecting the CLI or MCP itself (wabi-setup).
+description: Connect a business's own WhatsApp Business Account and phone number to AgentTexts on Meta's Cloud API — a connect link the person opens in their browser, registering the number there, a first test message, health checks and repairs. Use for "connect our WhatsApp number", "why can't we send from our number", "is our WhatsApp account healthy"; do not use for trying things on the sandbox (wabi) or for sign-in problems (wabi-setup).
 ---
 
 # Connect a WhatsApp number
